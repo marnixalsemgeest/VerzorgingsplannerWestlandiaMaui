@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TabbedPage x:Name="myTabbedPage" xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                        xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+
+            xmlns:android="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific;assembly=Microsoft.Maui.Controls"
+            xmlns:controls="clr-namespace:verzorgingsgravenzande.Controls"
+            xmlns:d="http://schemas.microsoft.com/dotnet/2021/maui/design"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+            mc:Ignorable="d" xmlns:views="clr-namespace:verzorgingsgravenzande.Views"
+            BackgroundColor="{DynamicResource ThemeBrush}"
+            SelectedTabColor="{DynamicResource SelectedTabColor}"
+                       
+            BarBackgroundColor="{DynamicResource PageBackgroundColor}"            
+            android:TabbedPage.ToolbarPlacement="Bottom"
+            x:Class="verzorgingsgravenzande.Views.MainPage">
+    <TabbedPage.Resources>
+        <ResourceDictionary>
+            <x:String x:Key="Table">&#x00100249;</x:String>
+            <x:String x:Key="Info">&#x00100174;</x:String>
+            <x:String x:Key="Login">&#x00100269;</x:String>
+
+        </ResourceDictionary>
+
+    </TabbedPage.Resources>
+    <TabbedPage.Children>
+        <views:ItemsPage AutomationId="t1" Title="Senioren 1">
+            <views:ItemsPage.IconImageSource>
+                <FontImageSource FontFamily="SFSymbol" Size="24" Glyph="{StaticResource Table}"/>
+            </views:ItemsPage.IconImageSource>
+        </views:ItemsPage>
+        <views:ItemsPage AutomationId="t2" Title="Senioren 2">
+            <views:ItemsPage.IconImageSource>
+                <FontImageSource FontFamily="SFSymbol" Size="24" Glyph="{StaticResource Table}"/>
+            </views:ItemsPage.IconImageSource>
+        </views:ItemsPage>
+        <views:ItemsPage AutomationId="t3" Title="Jeugd">
+            <views:ItemsPage.IconImageSource>
+                <FontImageSource FontFamily="SFSymbol" Size="24" Glyph="{StaticResource Table}"/>
+            </views:ItemsPage.IconImageSource>
+
+        </views:ItemsPage>
+
+        <NavigationPage AutomationId="login"  x:Name="Login" Title="Login" >
+            <x:Arguments>
+                <views:LoginPage Title="Login" />
+            </x:Arguments>
+            <NavigationPage.IconImageSource>
+                <FontImageSource FontFamily="SFSymbol" Size="24" Glyph="{StaticResource Login}"/>
+            </NavigationPage.IconImageSource>
+        </NavigationPage>
+
+        <views:AboutPage AutomationId="about" >
+            <views:AboutPage.IconImageSource>
+                <FontImageSource FontFamily="SFSymbol" Size="24" Glyph="{StaticResource Info}"/>
+            </views:AboutPage.IconImageSource>
+        </views:AboutPage>
+
+
+    </TabbedPage.Children>
+</TabbedPage>

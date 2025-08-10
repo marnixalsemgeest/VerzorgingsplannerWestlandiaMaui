@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="verzorgingsgravenzande.Views.MyPage">
+    <ContentPage.Content>
+        <Grid VerticalOptions="FillAndExpand"  HorizontalOptions="FillAndExpand" BackgroundColor="{DynamicResource PageBackgroundColor}">
+            <StackLayout HorizontalOptions="Center" Spacing="10" VerticalOptions="Center">
+                <Image Source="logo.png" HeightRequest="300" WidthRequest="300"
+                                              Margin="20" />
+                <Label HorizontalOptions="Center" Style="{DynamicResource Title}" Text="Even geduld.."/>
+            </StackLayout>
+
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

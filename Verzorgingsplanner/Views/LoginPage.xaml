@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:skia="clr-namespace:SkiaSharp.Extended.UI.Controls;assembly=SkiaSharp.Extended.UI"
+             Background="{DynamicResource BackGroundBrush}"
+        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+        xmlns:controls="clr-namespace:verzorgingsgravenzande.Controls"
+        x:Class="verzorgingsgravenzande.Views.LoginPage">
+    <ContentPage.Content>
+        <Grid>
+            <StackLayout Margin="40"
+                         Spacing="10"
+                         IsVisible="{Binding IsLogonVisible}">
+                <Label TextColor="{DynamicResource PrimaryTextColor}"
+                       Margin="5,20"
+                       Text="{Binding ExtraText}"
+                       HorizontalOptions="FillAndExpand"/>
+
+                <Label TextColor="{DynamicResource PrimaryTextColor}"
+                       Margin="5,10"
+                       Text="Welkom bij de verzorgings App.Log in met je gebruikersnaam en wachtwoord"/>
+                <Entry TextColor="{DynamicResource PrimaryTextColor}"
+                       Margin="5"
+                       IsTextPredictionEnabled="False"
+                       Placeholder="Gebruikersnaam"
+                       Text="{Binding UserName}"/>
+                <Entry Margin="5"
+                       Placeholder="Wachtwoord"
+                       Text="{Binding Password}"
+                       IsPassword="True"/>
+                <Button BackgroundColor="{DynamicResource AccentColor}"
+                                      TextColor="White"
+                                      Text="Inloggen"
+                                      Command="{Binding LoginCommand}"/>
+                <Label TextColor="{DynamicResource PrimaryTextColor}"
+                       Margin="5"
+                       Text="Indien je nog niet bent geregistreerd. Kies registreren."/>
+                <Button Margin="5,10"
+                                      TextColor="{DynamicResource AccentColor}"
+                                      BackgroundColor="White"
+                                      Text="Registreren"
+                                      Command="{Binding RegisterCommand}"/>
+            </StackLayout>
+            <StackLayout Margin="40"
+                         Spacing="10"
+                         IsVisible="{Binding IsLogoffVisible}">
+                <Label TextColor="{DynamicResource PrimaryTextColor}"
+                       Margin="5,20"
+                       Text="{Binding LoggedInAs}"
+                       HorizontalOptions="FillAndExpand"/>
+                <Label TextColor="{DynamicResource PrimaryTextColor}"
+                       Margin="5,20"
+                       Text="{Binding ExtraText}"
+                       HorizontalOptions="FillAndExpand"/>
+
+                <Label TextColor="{DynamicResource PrimaryTextColor}"
+                       Margin="5,20"
+                       IsVisible="{Binding IsNoRightsYetVisible}"
+                       Text="{Binding NoRightsYetLabel}"
+                       HorizontalOptions="FillAndExpand"/>
+
+                <Button BackgroundColor="{DynamicResource AccentColor}"
+                                      TextColor="White"
+                                      Text="Uitloggen"
+                                      Command="{Binding LogoutCommand}"/>
+                <Button IsVisible="{Binding IsAssignRightsVisible}"
+                                      BackgroundColor="{DynamicResource AccentColor}"
+                                      TextColor="White"
+                                      Text="Gebruikers rechten toekennen"
+                                      Command="{Binding AssignRightsCommand}"/>
+
+            </StackLayout>
+            <StackLayout Margin="40"
+                         Spacing="10"
+                         IsVisible="{Binding IsRegisterVisible}">
+                <Label TextColor="{DynamicResource PrimaryTextColor}"
+                       Margin="5,20"
+                       Text="Welkom bij de verzorgings App. Registreer je door onderstaande gegevens in te vullen."/>
+                <Label TextColor="{DynamicResource PrimaryTextColor}"
+                       Margin="5"
+                       Text="Na registratie zal een lid van de verzorging je eerst rechten moeten geven."/>
+                <Label TextColor="{DynamicResource PrimaryTextColor}"
+                       Margin="5"
+                       Text="Na goedkeuring zal je een bericht ontvangen en kan je jezelf inplannen tot verzorging."/>
+                <Entry TextColor="{DynamicResource PrimaryTextColor}"
+                       Margin="5"
+                       Placeholder="Gebruikersnaam"
+                       Text="{Binding UserName}"/>
+                <Entry TextColor="{DynamicResource PrimaryTextColor}"
+                       Margin="5"
+                       Keyboard="Email"
+                       Placeholder="Email adres"
+                       Text="{Binding Email}"/>
+                <Entry TextColor="{DynamicResource PrimaryTextColor}"
+                       Margin="5"
+                       Placeholder="Wachtwoord"
+                       Text="{Binding Password}"
+                       IsPassword="True"/>
+                <Entry TextColor="{DynamicResource PrimaryTextColor}"
+                       Margin="5"
+                       Placeholder="Herhaal Wachtwoord"
+                       Text="{Binding Password2}"
+                       IsPassword="True"/>
+                <Button BackgroundColor="{DynamicResource AccentColor}"
+                                      TextColor="White"
+                                      Text="Registratie voltooien"
+                                      Command="{Binding FinishRegisterCommand}"/>
+
+            </StackLayout>
+
+            <skia:SKLottieView
+                BackgroundColor="White"
+                Opacity=".8"
+                Margin="0,-150,0,0"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                WidthRequest="150"
+                HeightRequest="150"
+                x:Name="animationView"
+                Source="success.json"
+                RepeatCount="1"
+                IsVisible="{Binding IsSaving}"/>
+        </Grid>
+
+    </ContentPage.Content>
+</ContentPage>

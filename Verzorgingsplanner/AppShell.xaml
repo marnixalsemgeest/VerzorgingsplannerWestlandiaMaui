@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:verzorgingsgravenzande.Views"
+       Title="schermcontrol"
+       x:Class="verzorgingsgravenzande.AppShell">
+
+    <!--
+        The overall app visual hierarchy is defined here, along with navigation.
+    
+        https://docs.microsoft.com/xamarin/xamarin-forms/app-fundamentals/shell/
+    -->
+
+    <Shell.Resources>
+        <ResourceDictionary>
+            <Style x:Key="BaseStyle" TargetType="Element">
+                <Setter Property="Shell.BackgroundColor" Value="{DynamicResource Accent}" />
+                <Setter Property="Shell.ForegroundColor" Value="White" />
+                <Setter Property="Shell.TitleColor" Value="White" />
+                <Setter Property="Shell.DisabledColor" Value="#B4FFFFFF" />
+                <Setter Property="Shell.UnselectedColor" Value="#95FFFFFF" />
+                <Setter Property="Shell.TabBarBackgroundColor" Value="{StaticResource Accent}" />
+                <Setter Property="Shell.TabBarForegroundColor" Value="White"/>
+                <Setter Property="Shell.TabBarUnselectedColor" Value="#95FFFFFF"/>
+                <Setter Property="Shell.TabBarTitleColor" Value="White"/>
+            </Style>
+            <x:String x:Key="Table">&#x0010037D;</x:String>
+            <x:String x:Key="Switch">&#x00100306;</x:String>
+            <Style TargetType="TabBar" BasedOn="{StaticResource BaseStyle}" />
+            <Style TargetType="FlyoutItem" BasedOn="{StaticResource BaseStyle}" />
+        </ResourceDictionary>
+    </Shell.Resources>
+
+    <TabBar>
+        <ShellContent Title="Senioren 1" Route="sen1"  ContentTemplate="{DataTemplate local:ItemsPage}">
+            <ShellContent.Icon>
+                <FontImageSource  FontFamily="SFSymbol"
+                    Glyph="{StaticResource Table}"
+                    Size="32" Color="White"
+                    />
+            </ShellContent.Icon>
+        </ShellContent>
+        <ShellContent Title="Senioren 2" Route="sen2" ContentTemplate="{DataTemplate local:ItemsPage}">
+            <ShellContent.Icon>
+                <FontImageSource  FontFamily="SFSymbol"
+                    Glyph="{StaticResource Table}"
+                    Size="32" Color="White"
+                    />
+            </ShellContent.Icon>
+        </ShellContent>
+         <ShellContent Title="Jeugd" Route="jeugd" ContentTemplate="{DataTemplate local:ItemsPage}">
+            <ShellContent.Icon>
+                <FontImageSource  FontFamily="SFSymbol"
+                    Glyph="{StaticResource Table}"
+                    Size="32" Color="White"
+                    />
+            </ShellContent.Icon>
+        </ShellContent>
+        <!--<ShellContent Title="Dashboard" Icon="icon_feed.png" Route="PinDashboard" ContentTemplate="{DataTemplate local:PiDashboardPage}" />-->
+        <ShellContent Title="Login" Route="LoginPage" ContentTemplate="{DataTemplate local:LoginPage}">
+            <ShellContent.Icon>
+                <FontImageSource  FontFamily="SFSymbol"
+                    Glyph="{StaticResource Switch}"
+                    Size="32" Color="White"
+                    />
+            </ShellContent.Icon>
+        </ShellContent>
+        <ShellContent Title="Over" Route="AboutPage" ContentTemplate="{DataTemplate local:AboutPage}">
+            <ShellContent.Icon>
+                <FontImageSource  FontFamily="SFSymbol"
+                    Glyph="{StaticResource Switch}"
+                    Size="32" Color="White"
+                    />
+            </ShellContent.Icon>
+        </ShellContent>
+    </TabBar>
+
+    <!--
+        If you would like to navigate to this content you can do so by calling
+        await Shell.Current.GoToAsync("//LoginPage");
+    -->
+    <TabBar>
+        <ShellContent Route="LoginPage" ContentTemplate="{DataTemplate local:LoginPage}" />
+    </TabBar>
+
+
+</Shell>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://schemas.microsoft.com/dotnet/2021/maui/design" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:controls="clr-namespace:verzorgingsgravenzande.Controls"
+             xmlns:helpers="clr-namespace:verzorgingsgravenzande.Helpers"
+             xmlns:vm="clr-namespace:verzorgingsgravenzande.ViewModels"
+             xmlns:models="clr-namespace:verzorgingsgravenzande.Models"
+             xmlns:xct="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls" 
+    ios:Page.UseSafeArea="true"
+             x:DataType="vm:ItemsViewModel"
+             Background="{DynamicResource ThemeBrush}"
+             mc:Ignorable="d" x:Class="verzorgingsgravenzande.Views.ItemsPage" Title="{Binding Title}" x:Name="BrowseItemsPage">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <helpers:NegateBooleanConverter x:Key="inverter"/>
+            <x:String x:Key="ArrowLeft">&#x0010007a;</x:String>
+            <x:String x:Key="ArrowRight">&#x0010007c;</x:String>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ContentPage.ToolbarItems>
+
+    </ContentPage.ToolbarItems>
+
+    <Grid BackgroundColor="Transparent" VerticalOptions="FillAndExpand">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+
+        </Grid.RowDefinitions>
+        <Label  Text="{Binding WarningText}" IsVisible="{Binding IsWarningTextVisible}" TextColor="White" Padding="5" Margin="5" BackgroundColor="Transparent"  VerticalOptions="Start" HorizontalOptions="FillAndExpand"/>
+
+        <StackLayout Grid.Row="1" Padding="5" BackgroundColor="Transparent" Margin="0,0,0,5" HeightRequest="45" MinimumHeightRequest="45" Orientation="Horizontal" VerticalOptions="Start" HorizontalOptions="FillAndExpand">
+             <Image WidthRequest="45" MinimumWidthRequest="45">
+                <Image.Behaviors>
+                    <xct:TouchBehavior Command="{Binding PreviousCommand}" />
+                </Image.Behaviors>
+                <Image.Source>
+                    <FontImageSource Color="{DynamicResource SecondaryTextColor}" FontFamily="SFSymbol" Size="24" Glyph="{StaticResource ArrowLeft}"/>
+                </Image.Source>
+            </Image>
+            <Image Margin="0,0,0,0" HeightRequest="45" MinimumHeightRequest="45" Source="logo.png">
+            </Image>
+            <Label  Text="{Binding TheHeaderText}" TextColor="{DynamicResource SecondaryTextColor}" VerticalOptions="Center" HorizontalOptions="CenterAndExpand"/>
+            <Image WidthRequest="45" MinimumWidthRequest="45">
+                <Image.Behaviors>
+                    <xct:TouchBehavior Command="{Binding NextCommand}" />
+                </Image.Behaviors>
+                <Image.Source>
+                    <FontImageSource Color="{DynamicResource SecondaryTextColor}" FontFamily="SFSymbol" Size="24" Glyph="{StaticResource ArrowRight}"/>
+                </Image.Source>
+            </Image>
+           
+        </StackLayout>
+        <ListView Grid.Row="2" x:Name="ItemsListView" ItemsSource="{Binding Items}"
+                               Background="{DynamicResource BackGroundBrush}"
+                  VerticalOptions="FillAndExpand" HasUnevenRows="true" RefreshCommand="{Binding LoadItemsCommand}" 
+                  IsPullToRefreshEnabled="true" IsRefreshing="{Binding IsBusy, Mode=OneWay}" CachingStrategy="RecycleElement"
+                  ItemSelected="OnItemSelected">
+
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:Item">
+                    <ViewCell>
+                        <StackLayout BackgroundColor="{DynamicResource PageBackgroundColor}" HeightRequest="{Binding CellHeight}" Padding="10,5" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+                            <StackLayout Orientation="Horizontal" VerticalOptions="FillAndExpand" >
+                                <Label TextColor="Gray" Style="{DynamicResource ListItemTextStyle}" VerticalOptions="Start" Margin="0,5" Text="{Binding Time}"  MinimumWidthRequest="50" WidthRequest="50" />
+                                <Grid WidthRequest="1" VerticalOptions="FillAndExpand" BackgroundColor="Gray"></Grid>
+                                <Frame IsVisible="{Binding HasValue}" Padding="2" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+                                    <StackLayout HorizontalOptions="FillAndExpand" BackgroundColor="{Binding BackgroundColor}" Padding="5" Spacing="1">
+                                        <Label TextColor="#373636"  Text="{Binding Player}" d:Text="{Binding .}" LineBreakMode="NoWrap" Style="{DynamicResource ListItemTextStyle}" FontSize="16" />
+                                        <Label Text="{Binding Description}" d:Text="Item description" MaxLines="{Binding MaxLines}" LineBreakMode="WordWrap" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="13" />
+                                    </StackLayout>
+                                </Frame>
+
+                                <StackLayout IsVisible="{Binding HasValue, Converter={StaticResource inverter}}" HorizontalOptions="FillAndExpand"  Padding="5" Spacing="1">
+                                    <Label TextColor="{DynamicResource PrimaryTextColor}" Text="{Binding Description}" d:Text="Item description" LineBreakMode="WordWrap" Style="{DynamicResource ListItemDetailTextStyle}" FontSize="13" />
+                                </StackLayout>
+                            </StackLayout>
+                        </StackLayout>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+    </Grid>
+</ContentPage>

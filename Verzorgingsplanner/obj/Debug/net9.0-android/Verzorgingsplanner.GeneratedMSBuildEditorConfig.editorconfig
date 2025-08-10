@@ -1,0 +1,109 @@
+is_global = true
+build_property.EnableAotAnalyzer = 
+build_property.EnableSingleFileAnalyzer = true
+build_property.EnableTrimAnalyzer = false
+build_property.IncludeAllContentForSelfExtract = 
+build_property.TargetFramework = net9.0-android
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = false
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = Verzorgingsplanner
+build_property.ProjectDir = /Users/alse5741/Documents/Development/Marnix4Apps/VerzorgingsplannerWestlandiaMaui/Verzorgingsplanner/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[/Users/alse5741/Documents/Development/Marnix4Apps/VerzorgingsplannerWestlandiaMaui/Verzorgingsplanner/App.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Verzorgingsplanner.App.xaml
+build_metadata.AdditionalFiles.TargetPath = App.xaml
+build_metadata.AdditionalFiles.RelativePath = App.xaml
+
+[/Users/alse5741/Documents/Development/Marnix4Apps/VerzorgingsplannerWestlandiaMaui/Verzorgingsplanner/AppShell.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Verzorgingsplanner.AppShell.xaml
+build_metadata.AdditionalFiles.TargetPath = AppShell.xaml
+build_metadata.AdditionalFiles.RelativePath = AppShell.xaml
+
+[/Users/alse5741/Documents/Development/Marnix4Apps/VerzorgingsplannerWestlandiaMaui/Verzorgingsplanner/MainPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Verzorgingsplanner.MainPage.xaml
+build_metadata.AdditionalFiles.TargetPath = MainPage.xaml
+build_metadata.AdditionalFiles.RelativePath = MainPage.xaml
+
+[/Users/alse5741/Documents/Development/Marnix4Apps/VerzorgingsplannerWestlandiaMaui/Verzorgingsplanner/Resources/Styles/Colors.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Verzorgingsplanner.Resources.Styles.Colors.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources/Styles/Colors.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources/Styles/Colors.xaml
+
+[/Users/alse5741/Documents/Development/Marnix4Apps/VerzorgingsplannerWestlandiaMaui/Verzorgingsplanner/Resources/Styles/Styles.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Verzorgingsplanner.Resources.Styles.Styles.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources/Styles/Styles.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources/Styles/Styles.xaml
+
+[/Users/alse5741/Documents/Development/Marnix4Apps/VerzorgingsplannerWestlandiaMaui/Verzorgingsplanner/Themes/DarkTheme.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Verzorgingsplanner.Themes.DarkTheme.xaml
+build_metadata.AdditionalFiles.TargetPath = Themes/DarkTheme.xaml
+build_metadata.AdditionalFiles.RelativePath = Themes/DarkTheme.xaml
+
+[/Users/alse5741/Documents/Development/Marnix4Apps/VerzorgingsplannerWestlandiaMaui/Verzorgingsplanner/Themes/LightTheme.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Verzorgingsplanner.Themes.LightTheme.xaml
+build_metadata.AdditionalFiles.TargetPath = Themes/LightTheme.xaml
+build_metadata.AdditionalFiles.RelativePath = Themes/LightTheme.xaml
+
+[/Users/alse5741/Documents/Development/Marnix4Apps/VerzorgingsplannerWestlandiaMaui/Verzorgingsplanner/Views/AboutPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Verzorgingsplanner.Views.AboutPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views/AboutPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views/AboutPage.xaml
+
+[/Users/alse5741/Documents/Development/Marnix4Apps/VerzorgingsplannerWestlandiaMaui/Verzorgingsplanner/Views/ItemDetailPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Verzorgingsplanner.Views.ItemDetailPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views/ItemDetailPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views/ItemDetailPage.xaml
+
+[/Users/alse5741/Documents/Development/Marnix4Apps/VerzorgingsplannerWestlandiaMaui/Verzorgingsplanner/Views/ItemsPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Verzorgingsplanner.Views.ItemsPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views/ItemsPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views/ItemsPage.xaml
+
+[/Users/alse5741/Documents/Development/Marnix4Apps/VerzorgingsplannerWestlandiaMaui/Verzorgingsplanner/Views/LoginPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Verzorgingsplanner.Views.LoginPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views/LoginPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views/LoginPage.xaml
+
+[/Users/alse5741/Documents/Development/Marnix4Apps/VerzorgingsplannerWestlandiaMaui/Verzorgingsplanner/Views/MainPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Verzorgingsplanner.Views.MainPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views/MainPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views/MainPage.xaml
+
+[/Users/alse5741/Documents/Development/Marnix4Apps/VerzorgingsplannerWestlandiaMaui/Verzorgingsplanner/Views/MyPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Verzorgingsplanner.Views.MyPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views/MyPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views/MyPage.xaml
+
+[/Users/alse5741/Documents/Development/Marnix4Apps/VerzorgingsplannerWestlandiaMaui/Verzorgingsplanner/Views/NewItemPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Verzorgingsplanner.Views.NewItemPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views/NewItemPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views/NewItemPage.xaml
+
+[/Users/alse5741/Documents/Development/Marnix4Apps/VerzorgingsplannerWestlandiaMaui/Verzorgingsplanner/Views/ProfilesPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Verzorgingsplanner.Views.ProfilesPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views/ProfilesPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views/ProfilesPage.xaml

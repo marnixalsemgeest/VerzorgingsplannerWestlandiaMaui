@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<main:VerzorgingApplication xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:main="clr-namespace:verzorgingsgravenzande"
+             xmlns:d="http://schemas.microsoft.com/dotnet/2021/maui/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" x:Class="verzorgingsgravenzande.App">
+    <Application.Resources>
+        <ResourceDictionary Source="Themes/LightTheme.xaml" />
+        
+        <Style TargetType="DatePicker">
+            <Setter Property="BackgroundColor"
+                    Value="{DynamicResource SecondaryTextColor}" />
+            <Setter Property="TextColor"
+                    Value="{DynamicResource PrimaryTextColor}" />
+        </Style>
+        <Style TargetType="TimePicker">
+            <Setter Property="BackgroundColor"
+                    Value="{DynamicResource SecondaryTextColor}" />
+            <Setter Property="TextColor"
+                    Value="{DynamicResource PrimaryTextColor}" />
+        </Style>
+        <Style TargetType="Picker">
+            <Setter Property="BackgroundColor"
+                    Value="{DynamicResource SecondaryTextColor}" />
+            <Setter Property="TextColor"
+                    Value="{DynamicResource PrimaryTextColor}" />
+        </Style>
+        <Style TargetType="Entry">
+            <Setter Property="BackgroundColor"
+                    Value="{DynamicResource TextBackgroundColor}" />
+            <Setter Property="TextColor"
+                    Value="{DynamicResource PrimaryTextColor}" />
+        </Style>
+
+
+        <Style x:Key="LargeLabelStyle"
+               TargetType="Label">
+            <Setter Property="TextColor"
+                    Value="{DynamicResource PrimaryTextColor}" />
+            <Setter Property="FontSize"
+                    Value="30" />
+        </Style>
+
+        <Style x:Key="MediumLabelStyle"
+               TargetType="Label">
+            <Setter Property="TextColor"
+                    Value="{DynamicResource PrimaryTextColor}" />
+            <Setter Property="FontSize"
+                    Value="25" />
+        </Style>
+
+        <Style x:Key="SmallLabelStyle"
+               TargetType="Label">
+            <Setter Property="TextColor"
+                    Value="{DynamicResource TertiaryTextColor}" />
+            <Setter Property="FontSize"
+                    Value="15" />
+        </Style>
+       
+    </Application.Resources>
+</main:VerzorgingApplication>

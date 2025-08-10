@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Background="{DynamicResource BackGroundBrush}"
+             xmlns:skia="clr-namespace:SkiaSharp.Extended.UI.Controls;assembly=SkiaSharp.Extended.UI"
+             xmlns:controls="clr-namespace:verzorgingsgravenzande.Controls"
+             xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+             ios:Page.UseSafeArea="true"
+             xmlns:d="http://schemas.microsoft.com/dotnet/2021/maui/design"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewmodels="clr-namespace:verzorgingsgravenzande.ViewModels"
+        mc:Ignorable="d"
+             x:Class="verzorgingsgravenzande.Views.ItemDetailPage"
+        Title="{Binding Title}">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <x:String x:Key="DeleteIcon">&#x00100211;</x:String>
+            <x:String x:Key="SaveIcon">&#x00100062;</x:String>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <NavigationPage.TitleView>
+        <StackLayout Orientation="Horizontal"
+                VerticalOptions="Center"
+                Margin="-25,0,0,0"
+                Spacing="0">
+            <Button Text="Sluiten"
+                    FontSize="Medium"
+                    TextColor="{DynamicResource SecondaryTextColor}"
+                    Command="{Binding CancelCommand}"
+                    HorizontalOptions="Start"
+                    HeightRequest="25"
+                    WidthRequest="100"/>
+        </StackLayout>
+    </NavigationPage.TitleView>
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Command="{Binding DeleteCommand}"
+                Text="Verwijder"
+                Order="Primary">
+            <ToolbarItem.IconImageSource>
+                <FontImageSource FontFamily="SFSymbol"
+                        Size="24"
+                        Glyph="{StaticResource DeleteIcon}"/>
+            </ToolbarItem.IconImageSource>
+
+        </ToolbarItem>
+        <ToolbarItem   Command="{Binding SaveCommand}"
+                Text="Bewaar"
+                Order="Primary">
+            <ToolbarItem.IconImageSource>
+                <FontImageSource FontFamily="SFSymbol"
+                        Size="24"
+                        Glyph="{StaticResource SaveIcon}"/>
+
+            </ToolbarItem.IconImageSource>
+
+        </ToolbarItem>
+    </ContentPage.ToolbarItems>
+    <Grid>
+        <StackLayout Spacing="20"
+                Padding="15">
+            <Label TextColor="{DynamicResource PrimaryTextColor}"
+                    Text="Speler:"
+                    FontSize="Medium"/>
+            <StackLayout Orientation="Horizontal">
+
+                <Picker HorizontalOptions="FillAndExpand"
+                        TextColor="{DynamicResource PrimaryTextColor}"
+                        BackgroundColor="{DynamicResource TextBackgroundColor}"
+                        ItemsSource="{Binding SelectablePlayers}"
+                        IsEnabled="{Binding PlayerEnabled}"
+                        ItemDisplayBinding="{Binding Name}"
+                        SelectedItem="{Binding SelectedPlayer,Mode=TwoWay}">
+
+                </Picker>
+                <Button CornerRadius="15"
+                        VerticalOptions="Center"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        BackgroundColor="{DynamicResource Accent}"
+                        HorizontalOptions="End"
+                        WidthRequest="60"
+                        Text="..."
+                        Command="{Binding PlayerDetailsCommand}"/>
+            </StackLayout>
+
+            <StackLayout Orientation="Horizontal">
+                <Label TextColor="{DynamicResource PrimaryTextColor}"
+                        VerticalOptions="Center"
+                        Text="Van:"
+                        FontSize="Medium"
+                        WidthRequest="60"
+                        MinimumWidthRequest="60"/>
+                <Button  ImageSource="min.png"
+                        HeightRequest="30"
+                        VerticalOptions="FillAndExpand"
+                        IsEnabled="{Binding AllowSubtractStart}"
+                        Command="{Binding SubtractCommand}"
+                        CommandParameter="start"/>
+                <TimePicker Time="{Binding StartTijd}"
+                        TextColor="{DynamicResource PrimaryTextColor}"
+                        BackgroundColor="{DynamicResource TextBackgroundColor}"
+                        HorizontalOptions="CenterAndExpand"
+                        IsEnabled="False">
+
+                </TimePicker>
+                <Button  ImageSource="plus.png"
+                        HeightRequest="30"
+                        VerticalOptions="FillAndExpand"
+                        IsEnabled="{Binding AllowAddStart}"
+                        HorizontalOptions="End"
+                        Command="{Binding AddCommand}"
+                        CommandParameter="start"/>
+            </StackLayout>
+            <StackLayout Orientation="Horizontal"
+                    HorizontalOptions="FillAndExpand">
+                <Label Style="{DynamicResource SmallLabelStyle}"
+                        VerticalOptions="Center"
+                        Text="Tot:"
+                        FontSize="Medium"
+                        TextColor="{DynamicResource PrimaryTextColor}"
+                        WidthRequest="60"
+                        MinimumWidthRequest="60"/>
+                <Button  ImageSource="min.png"
+                        HeightRequest="30"
+                        VerticalOptions="FillAndExpand"
+                        IsEnabled="{Binding AllowSubtractEnd}"
+                        Command="{Binding SubtractCommand}"
+                        CommandParameter="eind"/>
+                <TimePicker TextColor="{DynamicResource PrimaryTextColor}"
+                        BackgroundColor="{DynamicResource TextBackgroundColor}"
+                        HorizontalOptions="CenterAndExpand"
+                        Time="{Binding EindTijd}"
+                        IsEnabled="False">
+
+                </TimePicker>
+                <Button HeightRequest="30"
+                        VerticalOptions="FillAndExpand"
+                        ImageSource="plus.png"
+                        IsEnabled="{Binding AllowAddEnd}"
+                        HorizontalOptions="End"
+                        Command="{Binding AddCommand}"
+                        CommandParameter="eind"/>
+
+            </StackLayout>
+            <Label TextColor="{DynamicResource PrimaryTextColor}"
+                    Text="Reden:"
+                    FontSize="Medium"/>
+            <Frame VerticalOptions="FillAndExpand"
+                    BackgroundColor="{DynamicResource TextBackgroundColor}">
+                <Editor  Text="{Binding Comments}"
+                        TextColor="{DynamicResource PrimaryTextColor}"
+                        BackgroundColor="{DynamicResource TextBackgroundColor}"
+                        VerticalOptions="FillAndExpand"/>
+
+            </Frame>
+            <Button Text="Bevestiging naar speler"
+                    IsVisible="{Binding IsConfirmVisible}"
+                    TextColor="{DynamicResource SecondaryTextColor}"
+                    Command="{Binding ConfirmCommand}"
+                    BackgroundColor="{DynamicResource AccentColor}">
+
+            </Button>
+        </StackLayout>
+
+        <skia:SKLottieView
+            BackgroundColor="White"
+            Opacity=".8"
+            Margin="0,-150,0,0"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            WidthRequest="150"
+            HeightRequest="150"
+            x:Name="animationView"
+            Source="success.json"
+            RepeatCount="1"
+            IsVisible="{Binding IsSaving}"/>
+
+    </Grid>
+</ContentPage>

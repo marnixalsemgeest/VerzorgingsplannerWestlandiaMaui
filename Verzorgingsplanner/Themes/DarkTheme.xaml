@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    x:Class="verzorgingsgravenzande.DarkTheme">
+    <x:String x:Key="AccentColorHex">#009b4a</x:String>
+
+    <Color x:Key="PageBackgroundColor">#151e1e</Color>
+    <Color x:Key="NavigationBarColor">#151e1e</Color>
+    <Color x:Key="NavigationBarTextColor">White</Color>
+    
+    <Color x:Key="PrimaryColor">Teal</Color>
+    <Color x:Key="SecondaryColor">White</Color>
+    <Color x:Key="PrimaryTextColor">White</Color>
+    <Color x:Key="SecondaryTextColor">White</Color>
+    <Color x:Key="TertiaryTextColor">WhiteSmoke</Color>
+    <Color x:Key="TransparentColor">Transparent</Color>
+    <Color x:Key="AccentColor">#009b4a</Color>
+        <Color x:Key="Accent">#009b4a</Color>
+
+    <Color x:Key="AntiAccentColor">White</Color>
+    <Color x:Key="TabBackgroundColor">#151e1e</Color>
+    <Color x:Key="SelectedTabColor">#009b4a</Color>
+    <Color x:Key="TextBackgroundColor">Black</Color>
+    <Color x:Key="AllowedColor">#7cd59b</Color>
+    <Color x:Key="NotAllowedColor">#efa59c</Color>
+     <LinearGradientBrush x:Key="ThemeBrush" StartPoint="0,0"
+                             EndPoint="1,0">
+            <GradientStop Color="#009b4a"
+                          Offset="0.1"/>
+            <GradientStop Color="#02753e"
+                          Offset="1.0"/>
+        </LinearGradientBrush>
+    <LinearGradientBrush x:Key="BackGroundBrush" StartPoint="0,0"
+                             EndPoint="1,0">
+            <GradientStop Color="#151e1e"
+                          Offset="0.0"/>
+            <GradientStop Color="#151e1e"
+                          Offset="0.9"/>
+        </LinearGradientBrush>
+    <Style TargetType="NavigationPage">
+            <Setter Property="BarBackground"
+                    Value="{DynamicResource ThemeBrush}" />
+            <Setter Property="BarTextColor"
+                    Value="{DynamicResource NavigationBarTextColor}" />
+        </Style>
+</ResourceDictionary>
+
+

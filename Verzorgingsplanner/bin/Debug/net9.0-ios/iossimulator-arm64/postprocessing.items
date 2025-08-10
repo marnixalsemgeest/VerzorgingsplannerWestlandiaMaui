@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <_PostProcessingItem Include="Verzorgingsplanner.app/Verzorgingsplanner">
+      <IsAppExtension>false</IsAppExtension>
+      <BCSymbolMapName>Verzorgingsplanner.bcsymbolmap</BCSymbolMapName>
+      <NoDSymUtil>true</NoDSymUtil>
+      <dSYMSourcePathExists>false</dSYMSourcePathExists>
+      <NoSymbolStrip>true</NoSymbolStrip>
+      <dSYMInfoPlistRelativePath>Verzorgingsplanner.app.dSYM\Contents\Info.plist</dSYMInfoPlistRelativePath>
+      <SymbolFile>/Users/alse5741/Documents/Development/Marnix4Apps/VerzorgingsplannerWestlandiaMaui/Verzorgingsplanner/obj/Debug/net9.0-ios/iossimulator-arm64/mtouch-symbols.list</SymbolFile>
+      <DSymName>Verzorgingsplanner.app.dSYM</DSymName>
+      <SourceProjectPath>/Users/alse5741/Documents/Development/Marnix4Apps/VerzorgingsplannerWestlandiaMaui/Verzorgingsplanner</SourceProjectPath>
+      <IsXPCService></IsXPCService>
+    </_PostProcessingItem>
+  </ItemGroup>
+</Project>
