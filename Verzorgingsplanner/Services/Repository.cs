@@ -28,8 +28,6 @@ namespace verzorgingsgravenzande.Services
         {
             var handler = new HttpClientHandler()
             {
-                AllowAutoRedirect = true,
-                MaxAutomaticRedirections = 100,
                 CookieContainer = new CookieContainer()
             };
 

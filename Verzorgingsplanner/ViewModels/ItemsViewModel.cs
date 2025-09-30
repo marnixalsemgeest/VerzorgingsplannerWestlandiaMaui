@@ -277,8 +277,12 @@ namespace verzorgingsgravenzande.ViewModels
             }
             finally
             {
-                TheHeaderText = $"{_app.CurrentDate.GetDateString()}" ;
-                IsBusy = false;
+                // execute on main thread
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    TheHeaderText = $"{_app.CurrentDate.GetDateString()}";
+                    IsBusy = false;
+                });
             }
             
 

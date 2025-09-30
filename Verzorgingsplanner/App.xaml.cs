@@ -2,7 +2,7 @@
 using verzorgingsgravenzande.Views;
 using verzorgingsgravenzande.Models;
 using verzorgingsgravenzande.Interfaces;
-using Plugin.FirebasePushNotifications;
+using Plugin.Firebase.CloudMessaging;
 
 namespace verzorgingsgravenzande
 {
@@ -22,7 +22,7 @@ namespace verzorgingsgravenzande
         public int DefaultSlotTime { get; set; }
     }
 
-    public abstract class VerzorgingApplication : Application, IPushNotificationHandler
+    public abstract class VerzorgingApplication : Application
     {
         public bool FirstLoad { get; set; } = true;
         public UserInfo UserData { get; set; }
@@ -33,15 +33,7 @@ namespace verzorgingsgravenzande
         public TableSettings TableSettings { get; set; }
         public abstract void Refresh();
 
-        public void OnOpened(IDictionary<string, object> parameters, NotificationCategoryType notificationCategoryType)
-        {
-            //throw new NotImplementedException();
-        }
-
-        public void OnReceived(IDictionary<string, object> parameters)
-        {
-            //throw new NotImplementedException();
-        }
+       
     }
     public partial class App : VerzorgingApplication //, IPushNotificationHandler
     {
@@ -54,7 +46,7 @@ namespace verzorgingsgravenzande
             _repo = new Repository(true);
             MainPage = new MyPage();
 
-            CrossFirebasePushNotification.Current.NotificationHandler = this;
+          //  CrossFirebasePushNotification.Current.NotificationHandler = this;
 
             RegisterTopics();
             //XamSvg.Shared.Config.ResourceAssembly = typeof(App).Assembly;
@@ -266,41 +258,61 @@ namespace verzorgingsgravenzande
         private void RegisterTopics()
         {
             Console.WriteLine("Westlandia Verzorging : after register");
-            //Messaging.SharedInstance.Subscribe($"{}{}");
-
             Console.WriteLine("Westlandia Verzorging : after setting topic");
+            
             MessagingCenter.Instance.Subscribe<ViewModels.LoginViewModel, UserInfo>(this, "Registered", async (vm, info) =>
             {
-                await CrossFirebasePushNotification.Current.SubscribeTopicAsync($"appointment_{info.UserName.ToLowerInvariant()}");
-                await CrossFirebasePushNotification.Current.SubscribeTopicAsync($"register_{info.UserName.ToLowerInvariant()}");
-                await CrossFirebasePushNotification.Current.SubscribeTopicAsync($"registersuccess_{info.UserName.ToLowerInvariant()}");
+                try
+                {
+                    await CrossFirebaseCloudMessaging.Current.SubscribeToTopicAsync($"appointment_{info.UserName.ToLowerInvariant()}");
+                    await CrossFirebaseCloudMessaging.Current.SubscribeToTopicAsync($"register_{info.UserName.ToLowerInvariant()}");
+                    await CrossFirebaseCloudMessaging.Current.SubscribeToTopicAsync($"registersuccess_{info.UserName.ToLowerInvariant()}");
 
 #if DEBUG
-                await CrossFirebasePushNotification.Current.SubscribeTopicAsync("TestNieuws");
+                    await CrossFirebaseCloudMessaging.Current.SubscribeToTopicAsync("TestNieuws");
 #else
-                await CrossFirebasePushNotification.Current.SubscribeTopicAsync("Nieuws");
-
+                    await CrossFirebaseCloudMessaging.Current.SubscribeToTopicAsync("Nieuws");
 #endif
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error subscribing to topics: {ex.Message}");
+                }
             });
 
             MessagingCenter.Instance.Subscribe<ViewModels.LoginViewModel, string>(this, "Unregister", async (vm, user) =>
             {
-                await CrossFirebasePushNotification.Current.UnsubscribeTopicAsync($"appointment_{user.ToLowerInvariant()}");
-                await CrossFirebasePushNotification.Current.UnsubscribeTopicAsync($"register_{user.ToLowerInvariant()}");
-                await CrossFirebasePushNotification.Current.UnsubscribeTopicAsync($"registersuccess_{user.ToLowerInvariant()}");
+                try
+                {
+                    await CrossFirebaseCloudMessaging.Current.UnsubscribeFromTopicAsync($"appointment_{user.ToLowerInvariant()}");
+                    await CrossFirebaseCloudMessaging.Current.UnsubscribeFromTopicAsync($"register_{user.ToLowerInvariant()}");
+                    await CrossFirebaseCloudMessaging.Current.UnsubscribeFromTopicAsync($"registersuccess_{user.ToLowerInvariant()}");
 
 #if DEBUG
-                await CrossFirebasePushNotification.Current.UnsubscribeTopicAsync("TestNieuws");
+                    await CrossFirebaseCloudMessaging.Current.UnsubscribeFromTopicAsync("TestNieuws");
 #else
-                await CrossFirebasePushNotification.Current.UnsubscribeTopicAsync("Nieuws");
-
+                    await CrossFirebaseCloudMessaging.Current.UnsubscribeFromTopicAsync("Nieuws");
 #endif
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error unsubscribing from topics: {ex.Message}");
+                }
             });
 
-
-
-            //var token = CrossFirebasePushNotification.Current.Token ?? "";
-            //Console.WriteLine($"FC Verzorging FCM token: {token}");
+            // Get FCM token for debugging
+            Task.Run(async () =>
+            {
+                try
+                {
+                    var token = await CrossFirebaseCloudMessaging.Current.GetTokenAsync();
+                    Console.WriteLine($"FC Verzorging FCM token: {token}");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error getting FCM token: {ex.Message}");
+                }
+            });
         }
 
 

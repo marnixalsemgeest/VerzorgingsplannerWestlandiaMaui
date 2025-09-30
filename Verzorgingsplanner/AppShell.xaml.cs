@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using verzorgingsgravenzande.ViewModels;
-using verzorgingsgravenzande.Views;
-using Microsoft.Maui.Controls.Compatibility;
-using Microsoft.Maui.Controls;
-using Microsoft.Maui;
-using Microsoft.Maui.Devices.Sensors;
+﻿using verzorgingsgravenzande.Views;
 
 namespace verzorgingsgravenzande
 {

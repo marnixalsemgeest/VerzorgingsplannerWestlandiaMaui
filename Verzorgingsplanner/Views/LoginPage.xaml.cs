@@ -4,7 +4,6 @@ using verzorgingsgravenzande.ViewModels;
 using Microsoft.Maui.Controls.Compatibility;
 using Microsoft.Maui.Controls;
 using Microsoft.Maui;
-using Newtonsoft.Json;
 using System.ComponentModel.DataAnnotations;
 
 namespace verzorgingsgravenzande.Views
